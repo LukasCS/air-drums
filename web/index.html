@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Air Drums</title>
+<meta name="description" content="A drum kit you play in the air. The webcam finds your moving hands; the vision code is written from scratch and the picture never leaves the page.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Air Drums</h1>
+  <p class="lead">Six drums hang in the air in front of your webcam. Strike one with a hand and it sounds. The picture is analysed in this page and never leaves it.</p>
+</header>
+<main>
+  <section class="stage-box" aria-labelledby="stage-title">
+    <h2 id="stage-title" class="sr">The kit</h2>
+    <div class="stage-wrap">
+      <canvas id="stage" width="640" height="480" role="img" aria-label="The camera picture, mirrored, with six drum pads drawn over it"></canvas>
+      <div id="pads" class="pads"></div>
+    </div>
+    <div class="controls">
+      <button type="button" id="camera">Start the camera</button>
+      <button type="button" id="demo" class="quiet">Watch the test drummer</button>
+      <button type="button" id="stop" class="quiet" hidden>Stop</button>
+      <label class="check"><input type="checkbox" id="see"> Show what the computer sees</label>
+    </div>
+    <p id="state" class="state" role="status">Nothing is running. You can also play with the pads: click them or press 1 to 6.</p>
+  </section>
+
+  <aside class="side">
+    <section class="card" aria-labelledby="numbers-title">
+      <h2 id="numbers-title">Right now</h2>
+      <dl class="numbers">
+        <div><dt>Frames a second</dt><dd id="fps">0</dd></div>
+        <div><dt>Vision time per frame</dt><dd id="ms">0 ms</dd></div>
+        <div><dt>Hands followed</dt><dd id="hands">0</dd></div>
+        <div><dt>Hits</dt><dd id="hits">0</dd></div>
+      </dl>
+      <p id="slow" class="warn" hidden>Under 15 frames a second quick strikes get lost. More light or a smaller browser window helps.</p>
+    </section>
+    <section class="card" aria-labelledby="tune-title">
+      <h2 id="tune-title">Tuning</h2>
+      <label for="speed">How fast a strike must be <output id="speed-out"></output></label>
+      <input type="range" id="speed" min="0.4" max="6" step="0.1" value="0.9">
+      <label for="threshold">How much a pixel must change <output id="threshold-out"></output></label>
+      <input type="range" id="threshold" min="10" max="60" step="1" value="26">
+    </section>
+    <section class="card" aria-labelledby="log-title">
+      <h2 id="log-title">Last hits</h2>
+      <ol id="log" class="log"></ol>
+    </section>
+  </aside>
+
+  <section class="card how" aria-labelledby="how-title">
+    <h2 id="how-title">How it sees</h2>
+    <ol>
+      <li><strong>Shrink and grey.</strong> Each frame becomes 160 by 120 grey pixels.</li>
+      <li><strong>Difference.</strong> A pixel that changed since the last frame is marked. A still room marks nothing.</li>
+      <li><strong>Clean.</strong> Marks without marked neighbours are camera noise and are removed.</li>
+      <li><strong>Group.</strong> Marks that touch form a blob; pieces close together count as one hand.</li>
+      <li><strong>Follow.</strong> Up to two blobs are followed from frame to frame, with position and speed.</li>
+      <li><strong>Strike.</strong> A followed hand that enters a pad fast enough plays it, louder when faster.</li>
+    </ol>
+    <p>Tick "Show what the computer sees" to watch steps 2 to 5 over the picture.</p>
+  </section>
+</main>
+<footer><p>No library does the seeing: the code is in <a href="https://github.com/LukasCS/air-drums">github.com/LukasCS/air-drums</a>, file <code>src/vision.ts</code>.</p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

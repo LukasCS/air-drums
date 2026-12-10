@@ -1,0 +1,45 @@
+:root { --bg: #0d1117; --card: #161b22; --ink: #eef2f6; --soft: #a9b4c0; --line: #303844; --hot: #ffd166; --cool: #7dd3fc; --brand: #7dd3fc; --brand-ink: #06202c; --warn: #ffb4a8; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 16px/1.5 system-ui, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+a { color: var(--brand); }
+h1, h2 { line-height: 1.2; margin: 0; }
+h1 { font-size: 1.8rem; } h2 { font-size: 1.05rem; margin-bottom: 8px; }
+:focus-visible { outline: 3px solid var(--hot); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+header, main, footer { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+header { padding-top: 22px; } .lead { color: var(--soft); max-width: 70ch; margin: 6px 0 14px; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 18px; align-items: start; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-bottom: 14px; }
+.how { grid-column: 1 / -1; } .how ol { margin: 0; padding-left: 22px; columns: 2; column-gap: 32px; } .how li { break-inside: avoid; margin-bottom: 6px; color: var(--soft); } .how strong { color: var(--ink); }
+.how p { color: var(--soft); margin: 10px 0 0; }
+
+.stage-wrap { position: relative; background: #000; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; aspect-ratio: 4 / 3; }
+#stage { display: block; width: 100%; height: 100%; }
+.pads { position: absolute; inset: 0; }
+.pad { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font: 600 clamp(.7rem, 1.6vw, 1rem) system-ui, sans-serif; color: var(--ink); background: rgba(13, 17, 23, .35); border: 2px solid var(--cool); border-radius: 12px; cursor: pointer; text-shadow: 0 1px 3px #000; padding: 0; }
+.pad kbd { font: 400 .75em ui-monospace, Consolas, monospace; color: var(--ink); border: 1px solid rgba(238, 242, 246, .6); border-radius: 4px; padding: 0 5px; background: rgba(0, 0, 0, .45); }
+.pad:hover { background: rgba(125, 211, 252, .18); }
+@keyframes struck { 0% { background: rgba(255, 209, 102, .85); border-color: var(--hot); transform: scale(1.06); } 100% { background: rgba(13, 17, 23, .35); border-color: var(--cool); transform: none; } }
+.pad.struck { animation: struck .28s ease-out; }
+@media (prefers-reduced-motion: reduce) { @keyframes struck { 0% { background: rgba(255, 209, 102, .85); } 100% { background: rgba(13, 17, 23, .35); } } }
+
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0 6px; }
+button { font: inherit; }
+.controls button { font-weight: 600; background: var(--brand); color: var(--brand-ink); border: 1px solid var(--brand); border-radius: 6px; padding: 8px 16px; min-height: 44px; cursor: pointer; }
+.controls button.quiet { background: transparent; color: var(--brand); }
+.check { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; } .check input { width: 24px; height: 24px; accent-color: var(--hot); }
+.state { color: var(--soft); margin: 4px 0 14px; min-height: 3em; }
+.numbers { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.numbers div { background: var(--bg); border-radius: 8px; padding: 8px 10px; } .numbers dt { color: var(--soft); font-size: .8rem; } .numbers dd { margin: 0; font-size: 1.35rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.warn { color: var(--warn); font-size: .9rem; margin: 10px 0 0; }
+label { display: block; color: var(--soft); font-size: .9rem; margin-top: 8px; } output { color: var(--ink); display: block; }
+input[type=range] { width: 100%; height: 28px; accent-color: var(--cool); }
+.log { margin: 0; padding-left: 20px; color: var(--soft); font-size: .9rem; min-height: 6em; } .log li:first-child { color: var(--ink); }
+footer { padding-bottom: 28px; color: var(--soft); font-size: .9rem; } code { font-family: ui-monospace, Consolas, monospace; }
+
+@media (max-width: 860px) {
+  main { grid-template-columns: minmax(0, 1fr); }
+  .how ol { columns: 1; }
+  header, main, footer { padding-left: 14px; padding-right: 14px; }
+}
